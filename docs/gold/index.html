@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セイクリッド ゴールド 日本語化パッチ — セイクリッド シリーズ 日本語化プロジェクト</title>
+<meta name="description" content="Steam 版 セイクリッド ゴールド（Sacred Gold）を日本語で遊べるようにする、非公式のファンメイドパッチ。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="セイクリッド ゴールド 日本語化パッチ">
+<meta property="og:description" content="Steam 版 セイクリッド ゴールド（Sacred Gold）を日本語で遊べるようにする、非公式のファンメイドパッチ。">
+<meta property="og:url" content="https://higesho.github.io/sacred-ja/gold/">
+<meta property="og:image" content="https://higesho.github.io/sacred-ja/gold/img/title.jpg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="jpn" id="jpn"><div class="jpn-band"><a class="jpn-home" href="https://higesho.github.io/ja/">日本語化プロジェクト</a></div></header>
+<script src="https://higesho.github.io/ja/nav.js"></script>
+
+<main class="band">
+<section class="hero">
+<p class="sub">Sacred Gold</p>
+<h1>セイクリッド ゴールド 日本語化パッチ</h1>
+<p class="tag">Steam 版の「Sacred Gold」（本編のアンカリア編と、拡張の地下世界編）を日本語で遊べるようにする、非公式のファンメイドパッチです。
+メニュー、会話、クエストの記録帳、品物・戦闘技・スキルの名前と説明、ヒントなどを日本語にしています。
+ゲームのフォルダにファイルを置くだけで日本語になり、消せば英語に戻ります。</p>
+<p><a class="dl" href="https://github.com/higesho/sacred-ja/releases/tag/gold-v1.0">ダウンロード（GitHub）</a></p>
+</section>
+
+<div class="text">
+<h2>どんなゲーム？</h2>
+<p>セイクリッドは、2004年にドイツの Ascaron Entertainment から発表されたアクションロールプレイングゲームです。
+Sacred Gold は、本編に拡張の「Underworld（地下世界編）」を合わせたものです。</p>
+<p>舞台は剣と魔法の国アンカリア。死霊術師シャダーが悪魔を呼び出そうとして失敗し、地獄の深淵から獣が解き放たれました。
+グラディエイター、セラフィム、バトルメイジ、ウッドエルフ、ダークエルフ、ヴァンパイアの中から英雄を一人選び、広い大陸を旅しながら、この異変に立ち向かいます。
+地下世界編では、ドワーフとデーモンが英雄に加わります。</p>
+<p>マウスで歩き回り、敵を倒し、拾った装備で英雄を強くしていくゲームです。町の人に話しかけると、本筋のほかにもたくさんの寄り道のクエストを受けられます。</p>
+</div>
+
+<h2>画面</h2>
+<div class="shots">
+  <figure><img src="img/title.jpg" alt="タイトル画面のメニュー" loading="lazy"><figcaption>タイトル</figcaption></figure>
+  <figure><img src="img/intro.jpg" alt="ゲームの始まりの夢の文章" loading="lazy"><figcaption>始まりの文章</figcaption></figure>
+  <figure><img src="img/talk.jpg" alt="筆頭見習いレアンドラの依頼" loading="lazy"><figcaption>会話</figcaption></figure>
+  <figure><img src="img/hint.jpg" alt="遊び方のヒント" loading="lazy"><figcaption>ヒント</figcaption></figure>
+  <figure><img src="img/field.jpg" alt="森の中で操作の説明を出した画面" loading="lazy"><figcaption>操作の説明</figcaption></figure>
+  <figure><img src="img/skill.jpg" alt="能力の画面とスキルの説明" loading="lazy"><figcaption>能力とスキル</figcaption></figure>
+  <figure><img src="img/journal.jpg" alt="クエストの記録帳" loading="lazy"><figcaption>記録帳</figcaption></figure>
+</div>
+
+<div class="text">
+<h2>入れ方</h2>
+<ol>
+<li>ダウンロードした <code>SacredGold_JP.zip</code> を展開します。</li>
+<li>中の <code>winmm.dll</code> と <code>SacredJP</code> フォルダを、ゲームのフォルダ（<code>Sacred.exe</code> があるフォルダ）にコピーします。Steam のライブラリで Sacred Gold を右クリックし、「管理」→「ローカルファイルを閲覧」を選ぶと開くフォルダです。</li>
+<li>いつもどおり Steam から起動します。</li>
+</ol>
+<p>ゲームのファイルは書き換えません。</p>
+
+<h2>外し方</h2>
+<p>ゲームのフォルダから <code>winmm.dll</code> と <code>SacredJP</code> フォルダを消します。英語に戻ります。
+セーブデータは英語版と共通です。</p>
+
+<h2>遊ぶときの注意</h2>
+<ul>
+<li>訳文は <code>SacredJP\text_ja.txt</code>（UTF-8 のテキスト）にあります。「ID＜タブ＞訳文」の形で、自由に直せます。次の起動から反映されます。</li>
+<li>主人公の名前は英字で入力してください。</li>
+<li>タイトルのロゴ、絵の中の文字、制作者の名前は英語のままです。</li>
+<li>ムービーには英語のせりふがないため、字幕は付けていません。</li>
+<li>確かめたのは Steam 版（v2.28）です。GOG 版などでは確かめていません。マルチプレイも確かめていません。</li>
+</ul>
+
+<h2>更新の記録</h2>
+<ul>
+<li>v1.0（2026-12-17）: 最初の公開。</li>
+</ul>
+
+<h2>ご意見・誤訳の報告</h2>
+<p>誤訳や不自然な訳に気づいたら、<a href="https://github.com/higesho/sacred-ja/issues">GitHub の Issues</a> で教えてください。</p>
+
+<h2>クレジット</h2>
+<ul>
+<li>このパッチの使用は自己責任でお願いします。</li>
+<li>用語の一部は、旧公式日本語版「セイクリッド プラス 日本語版」の表記に合わせました。</li>
+<li>文字の表示には Noto Serif JP と Corporate Yawamin（どちらも SIL Open Font License 1.1）を元にしたフォントを使っています。</li>
+<li>配布物に原作のプログラムやデータは入っていません。</li>
+</ul>
+</div>
+</main>
+
+<footer class="foot"><div class="band">
+  <p>非公式のファン翻訳です。開発元・販売元とは関係ありません。</p>
+  <p>Sacred の権利は THQ Nordic にあります。ゲームの画像・文章の権利は原作の権利者にあります。</p>
+</div></footer>
+</body>
+</html>
