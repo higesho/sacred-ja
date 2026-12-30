@@ -482,6 +482,28 @@ static void log_fit(void *self, void *edx, int a1, void *rect, const wchar_t *tx
 }
 #endif
 
+/* 描画の戻り値は「描けた文字数」。ジャーナルはこれを足して次のページの先頭を決めるので、
+   加工後の文字列 b での数 k を、元の文字列 t での位置に直して返す（ゲームは b の先頭の空白・改行を数えない） */
+#define DRAW_MEASURE 0x200         /* 計測だけ（戻り値は 0） */
+#define DRAW_CLIP_H  0x2000        /* 枠の高さで切る */
+#define DRAW_RAWLEN  0x400000      /* 戻り値に書式のエスケープの長さも含める */
+static int src_pos(const wchar_t *t, const wchar_t *b, int k, int clip)
+{
+    const wchar_t *t0 = t, *e = b;
+    if (k <= 0) return 0;
+    while (*e == ' ' || *e == '\n') e++;
+    e += k;
+    while (b < e && *b && *t) {
+        if (*b == *t) { b++; t++; }
+        else if (*b == 0xA0 && *t == ' ') b++;               /* 空白の前に足した NBSP */
+        else if (*b == '\n' && *t == ' ') { b++; t++; }      /* 空白を改行に置き換えた所 */
+        else if (*b == '\n') b++;                            /* 足した改行 */
+        else { b++; t++; }
+    }
+    if (clip) while (*t == ' ' || *t == '\n' || *t == '\r') t++;   /* 次のページの頭に空行を残さない */
+    return (int)(t - t0);
+}
+
 static int __fastcall hk_draw(void *self, void *edx, int a1, void *rect, const wchar_t *txt, int a4, int a5)
 {
     int r; wchar_t *b; uint16_t *sw, keep; short *rc = (short *)rect;
@@ -496,9 +518,10 @@ static int __fastcall hk_draw(void *self, void *edx, int a1, void *rect, const w
 #ifdef SGJP_TEST
     log_fit(self, edx, a1, rect, txt, b, a4, a5);
 #endif
-    r = o_draw(self, edx, a1, rect, b, a4, a5);
+    r = o_draw(self, edx, a1, rect, b, a4, a5 | DRAW_RAWLEN);
     *sw = keep;
-    return r;
+    if (a5 & DRAW_MEASURE) return r;
+    return src_pos(txt, b, r, a5 & DRAW_CLIP_H);
 }
 static int __fastcall hk_width(void *self, void *edx, const wchar_t *txt)
 {

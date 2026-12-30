@@ -11,7 +11,7 @@ Steam で販売されている版を対象にしています。
 
 | 作品 | 状態 | ダウンロード |
 |---|---|---|
-| セイクリッド ゴールド（Sacred Gold） | 公開中 | [SacredGold_JP.zip](https://github.com/higesho/sacred-ja/releases/tag/gold-v1.0) |
+| セイクリッド ゴールド（Sacred Gold） | 公開中 | [SacredGold_JP.zip](https://github.com/higesho/sacred-ja/releases/tag/gold-v1.1) |
 
 入れ方と外し方は、サイトの各作品のページをご覧ください。
 どのパッチも、ゲームのファイルを書き換えません。配布物には原作のプログラムやデータは入っていません。
